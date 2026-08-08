@@ -1,0 +1,44 @@
+[project]
+name = "marketing-mix-modeling"
+version = "0.1.0"
+description = "Bayesian marketing mix model (adstock + saturation) with a budget optimizer."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Shav Hamdamov" }]
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "duckdb>=1.0",
+]
+
+[project.optional-dependencies]
+bayesian = [
+    "pymc>=5.10",
+    "arviz>=0.17",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "pre-commit>=3.7",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "RUF"]
